@@ -217,7 +217,7 @@ pub fn parse_meta_item(
 /// Parses a comma-separated list of version expressions into a sorted list of [`MetaItem`]s.
 ///
 /// Supports the full mini-DSL including ranges (`20..25`), multipliers (`3x34`), feature pack
-/// references (`ai`, `grpc:0.1.16`), and the development build (`dev`). The returned list
+/// references (`ai`, `grpc:0.2.1`), and the development build (`dev`). The returned list
 /// is sorted by port offset.
 ///
 /// `wildfly_image_options` controls which DSL features are enabled for WildFly image references,

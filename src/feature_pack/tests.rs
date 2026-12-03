@@ -155,11 +155,18 @@ fn known_versions_for_shortcut() {
     let shortcuts = reg.known_shortcuts();
     for shortcut in &shortcuts {
         let versions = reg.known_versions(shortcut);
-        assert!(!versions.is_empty(), "{shortcut} should have at least one version");
+        assert!(
+            !versions.is_empty(),
+            "{shortcut} should have at least one version"
+        );
         let mut sorted = versions.clone();
         sorted.sort();
         sorted.dedup();
-        assert_eq!(versions.len(), sorted.len(), "{shortcut} versions should be unique");
+        assert_eq!(
+            versions.len(),
+            sorted.len(),
+            "{shortcut} versions should be unique"
+        );
     }
 }
 
@@ -175,7 +182,10 @@ fn all_identifiers() {
     let ids = reg.all_identifiers();
     let shortcuts = reg.known_shortcuts();
     for shortcut in &shortcuts {
-        assert!(ids.contains(&shortcut.to_string()), "identifiers should contain shortcut {shortcut}");
+        assert!(
+            ids.contains(&shortcut.to_string()),
+            "identifiers should contain shortcut {shortcut}"
+        );
         for version in reg.known_versions(shortcut) {
             assert!(
                 ids.contains(&format!("{shortcut}:{version}")),
@@ -228,7 +238,8 @@ versions = []
 #[test]
 fn shortcut_index_unique_per_shortcut() {
     let reg = test_registry();
-    let mut index_by_shortcut: std::collections::HashMap<&str, u16> = std::collections::HashMap::new();
+    let mut index_by_shortcut: std::collections::HashMap<&str, u16> =
+        std::collections::HashMap::new();
     for fp in reg.all() {
         match index_by_shortcut.get(fp.shortcut.as_str()) {
             Some(&existing) => assert_eq!(
@@ -244,7 +255,10 @@ fn shortcut_index_unique_per_shortcut() {
     let mut indices: Vec<u16> = index_by_shortcut.values().copied().collect();
     indices.sort();
     let expected: Vec<u16> = (0..indices.len() as u16).collect();
-    assert_eq!(indices, expected, "shortcut indices should be 0..n without gaps");
+    assert_eq!(
+        indices, expected,
+        "shortcut indices should be 0..n without gaps"
+    );
 }
 
 #[test]
@@ -432,8 +446,5 @@ fn download_url_with_final() {
 fn short_name() {
     let reg = test_registry();
     assert_eq!(reg.get("ai", "0.9.0").unwrap().short_name(), "ai 0.9.0");
-    assert_eq!(
-        reg.get("grpc", "0.1.16").unwrap().short_name(),
-        "grpc 0.1.16"
-    );
+    assert_eq!(reg.get("grpc", "0.2.1").unwrap().short_name(), "grpc 0.2.1");
 }
